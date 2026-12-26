@@ -3,7 +3,7 @@
     <h1>Game Projects</h1>
 
     <div style="margin-bottom: 30px;">
-      I really love making games, and I have a lot of fun doing it. Here are some of the projects I've worked on, i hope you guys can try it
+      I really love making games, and I have a lot of fun doing it. Here are some of the projects I've worked on, I hope you enjoy trying them out!
     </div>
 
     <ProjectsList v-bind:projects="projects" />

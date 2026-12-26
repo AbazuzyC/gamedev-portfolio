@@ -12,11 +12,11 @@
       </li> -->
       <li>
         <i class="fa fa-envelope-o fa-lg fa-fw"></i>
-        <a href="mailto:abufadelabas@gmail.com" target="_blank">abufadelabas@gmail.com</a>
+        <a href="mailto:abufadelabas20@gmail.com" target="_blank">abufadelabas20@gmail.com</a>
       </li>
       <li>
         <i class="fa fa-linkedin fa-lg fa-fw" style="vertical-align: -5%;"></i>
-        <a href="https://www.linkedin.com/in/abu-fadel-abas/" target="_blank">https://www.linkedin.com/in/abu-fadel-abas/</a>
+        <a href="https://www.linkedin.com/in/abu-fadel-abas/" target="_blank">linkedin.com/in/abu-fadel-abas</a>
       </li>
       <li>
         <i class="fa fa-github fa-lg fa-fw"></i>

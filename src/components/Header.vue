@@ -6,6 +6,7 @@
       <router-link to="/other-projects">Organizations</router-link>
       <router-link to="/resume">Resume</router-link>
       <router-link to="/contact">Contact</router-link>
+      <router-link to="/devlog">Devlog</router-link>
     </div>
   </div>
 </template>
