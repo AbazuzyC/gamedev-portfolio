@@ -1,8 +1,9 @@
 <template>
   <div class="footer">
-    
-    <!-- <div class="left"><a href="https://github.com/schouffy/gamedev-portfolio" target="blank">Portfolio</a> by schouffy</div> -->
-    <div class="right">Reach me at <a href="mailto:abufadelabas20@gmail.com">abufadelabas20@gmail.com</a> or <router-link to="/contact">through here</router-link></div>
+    <div class="footer-inner">
+      <!-- <div class="left"><a href="https://github.com/schouffy/gamedev-portfolio" target="blank">Portfolio</a> by schouffy</div> -->
+      <div class="right">Reach me at <a href="mailto:abufadelabas20@gmail.com">abufadelabas20@gmail.com</a> or <router-link to="/contact">through here</router-link></div>
+    </div>
   </div>
 </template>
 
@@ -23,30 +24,30 @@ export default Vue.extend({
   width: 100%;
   font-size: 0.8em;
   opacity: 0.7;
-  padding-bottom: 30px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 20px;
+  box-sizing: border-box;
 }
 
 .left, .right {
-    padding-top: 10px;
-    text-align: center;
-  }
+  text-align: center;
+}
 
 @media only screen and (min-width: 620px){
-
-  .footer {
-    padding: 0;
-  }
-
-  .left, .right {
+  .footer-inner {
+    justify-content: flex-end;
     padding: 20px;
   }
 
-  .left {
-    float: left;
-  }
-
   .right {
-    float:right;
+    text-align: right;
   }
 }
 </style>

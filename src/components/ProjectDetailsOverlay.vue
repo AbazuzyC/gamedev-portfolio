@@ -3,7 +3,7 @@
     <div v-if="visible">
       <div class="overlay" @click="$emit('close')">
       </div>
-      <div class="dialog" :style="{ 'background-color': color }">
+      <div class="dialog" ref="dialog" :style="{ 'background-color': color }">
         <h1 class="dialog-title">{{ title }}</h1>
         <div @click="$emit('close')" class="dialog-close"><i class="fa fa-times fa-lg fa-fw"></i></div>
         <div class="dialog-content">
@@ -20,6 +20,15 @@
 <script lang="ts">
 import Vue from "vue";
 
+interface ResizeObserverInstance {
+  observe(target: Element): void;
+  disconnect(): void;
+}
+
+interface ResizeObserverCtor {
+  new (callback: () => void): ResizeObserverInstance;
+}
+
 export default Vue.extend({
   name: "ProjectDetailsOverlay",
   props: {
@@ -28,11 +37,41 @@ export default Vue.extend({
     title: String,
     htmlContent: String,
   },
+  data: function () {
+    return {
+      resizeObserver: null as ResizeObserverInstance | null,
+      trackedMain: null as HTMLElement | null,
+    };
+  },
+  watch: {
+    visible: function (isVisible: boolean) {
+      if (isVisible) {
+        this.$nextTick(() => {
+          this.attachHeightSync();
+        });
+      } else {
+        this.clearHeightSync();
+      }
+    },
+    htmlContent: function () {
+      if (this.visible) {
+        this.$nextTick(() => {
+          this.syncMainHeight();
+        });
+      }
+    },
+  },
   mounted() {
     window.addEventListener("keydown", this.onKeyDown);
+    if (this.visible) {
+      this.$nextTick(() => {
+        this.attachHeightSync();
+      });
+    }
   },
   beforeDestroy() {
     window.removeEventListener("keydown", this.onKeyDown);
+    this.clearHeightSync();
   },
   methods: {
     getImage: function(url: string) {
@@ -42,7 +81,53 @@ export default Vue.extend({
       if (event.key === "Escape" && this.visible) {
         this.$emit("close");
       }
-    }
+    },
+    attachHeightSync() {
+      this.clearHeightSync();
+      const rootEl = this.$el as HTMLElement | null;
+      const mainEl =
+        rootEl && typeof rootEl.closest === "function"
+          ? (rootEl.closest(".main") as HTMLElement | null)
+          : null;
+      this.trackedMain = mainEl;
+      this.syncMainHeight();
+
+      const dialogEl = this.$refs.dialog as HTMLElement | undefined;
+      const ObserverCtor = (window as unknown as {
+        ResizeObserver?: ResizeObserverCtor;
+      }).ResizeObserver;
+      if (dialogEl && ObserverCtor) {
+        this.resizeObserver = new ObserverCtor(() => {
+          this.syncMainHeight();
+        });
+        this.resizeObserver.observe(dialogEl);
+      }
+      window.addEventListener("resize", this.syncMainHeight);
+    },
+    syncMainHeight() {
+      if (!this.visible || !this.trackedMain) {
+        return;
+      }
+      const dialogEl = this.$refs.dialog as HTMLElement | undefined;
+      if (!dialogEl) {
+        return;
+      }
+      const mainRect = this.trackedMain.getBoundingClientRect();
+      const dialogRect = dialogEl.getBoundingClientRect();
+      const requiredHeight = Math.ceil(dialogRect.bottom - mainRect.top + 48);
+      this.trackedMain.style.minHeight = requiredHeight + "px";
+    },
+    clearHeightSync() {
+      if (this.resizeObserver) {
+        this.resizeObserver.disconnect();
+        this.resizeObserver = null;
+      }
+      window.removeEventListener("resize", this.syncMainHeight);
+      if (this.trackedMain) {
+        this.trackedMain.style.minHeight = "";
+        this.trackedMain = null;
+      }
+    },
   }
 });
 </script>
@@ -50,7 +135,7 @@ export default Vue.extend({
 <style scoped>
 .overlay {
   background-color: rgba(0,0,0,0.5);
-  z-index: 10;
+  z-index: 100;
   position:fixed;
   top:0px;
   left:0px;
@@ -63,7 +148,7 @@ export default Vue.extend({
   top: 0px;
   left: 0px;
   right: 0px;
-  z-index: 11;
+  z-index: 101;
   margin: 20px;
   padding-bottom: 10px;
   color:white;

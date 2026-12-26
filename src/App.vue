@@ -48,6 +48,9 @@ html, body {
 #app {
   background-color: @contentBgColor;
   color: @textColor;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 
   font-family: 'Karla', Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -81,10 +84,18 @@ h1 {
 }
 
 .main {
+  flex: 1 0 auto;
+  width: 100%;
+  box-sizing: border-box;
   padding: 12px;
+  position: relative;
+  z-index: 2;
 }
 
-.main, .header, .footer {
+.header, .footer {
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
   position: relative;
   z-index: 1;
 }
@@ -106,9 +117,17 @@ h1 {
     padding: 0px 40px 40px 180px;
   }
 
-  .main, .header, .footer {
+  .main, .header {
     max-width: 1200px;
     margin: 0 auto;
+  }
+
+  .main {
+    position: relative;
+    z-index: 2;
+  }
+
+  .header, .footer {
     position: relative;
     z-index: 1;
   }
