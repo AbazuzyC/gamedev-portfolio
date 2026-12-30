@@ -3,7 +3,7 @@
     
     <h1>Let's get in touch</h1>
 
-    <div style="margin-bottom:40px;">I'm looking for a job !<br/>Feel free to contact me about any opportunity, or just to chat about anything really.</div>
+    <div style="margin-bottom:40px;">I'm currently working as a Game &amp; Puzzle Designer at OverlyUnderqualified.<br/>Feel free to reach out to collaborate, talk game design, or chat about future opportunities!</div>
 
     <ul>
       <!-- <li>
